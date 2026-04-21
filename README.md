@@ -4,7 +4,7 @@ En strecklista. Fast digital.
 
 # Run
 
-You can run build and run using make, or with Docker.
+You can run build and run using make, or with Docker. Frontend runs on port 8080, the compose file maps this to 2433.
 
 ## With docker
 
