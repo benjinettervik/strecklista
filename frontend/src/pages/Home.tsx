@@ -47,8 +47,8 @@ export default function Home() {
 
   return (
     <div className="min-h-full flex flex-col">
-      <header className="px-5 pt-8 pb-4">
-        <div className="pl-5 pb-5 max-w-xl w-full mx-auto flex items-center gap-3">
+      <header className="pt-8 pb-4">
+        <div className="flex-1 px-5 pb-5 max-w-xl w-full mx-auto flex items-center gap-3">
           <div className="shrink-0 w-12 h-12 rounded-full bg-white p-1 shadow-soft ring-1 ring-choir-green/40">
             <img
               src={logoUrl}

@@ -4,6 +4,7 @@ services:
     container_name: "strecklista"
     environment:
       - ADMIN_PASSWORD=add_your_password_here
+      - VIEW_PASSWORD=add_your_view_password_here
       - JWT_SECRET=add_your_jtw_token_here
     ports:
       - "2433:8080"

@@ -20,6 +20,7 @@ func main() {
 
 	drinkH := &handlers.DrinkHandler{DB: db, Location: cfg.Location}
 	adminH := &handlers.AdminHandler{Password: cfg.AdminPassword, JWTSecret: cfg.JWTSecret}
+	viewerH := &handlers.ViewerHandler{Password: cfg.ViewPassword, JWTSecret: cfg.JWTSecret}
 
 	r := gin.Default()
 
@@ -33,10 +34,18 @@ func main() {
 
 	api := r.Group("/api")
 	{
-		api.GET("/drink-types", drinkH.ListTypes)
-		api.POST("/drinks", drinkH.Register)
-		api.GET("/tally", drinkH.Tally)
+		// Public login endpoints (no auth required)
+		api.POST("/login", viewerH.Login)
 		api.POST("/admin/login", adminH.Login)
+	}
+
+	// Viewer-protected public routes (require viewer or admin token)
+	viewer := api.Group("/")
+	viewer.Use(handlers.ViewerAuthMiddleware(cfg.JWTSecret))
+	{
+		viewer.GET("/drink-types", drinkH.ListTypes)
+		viewer.POST("/drinks", drinkH.Register)
+		viewer.GET("/tally", drinkH.Tally)
 	}
 
 	admin := api.Group("/admin")

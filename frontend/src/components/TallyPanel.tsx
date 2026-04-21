@@ -62,9 +62,6 @@ export default function TallyPanel({ person, refreshKey }: Props) {
           <span className="inline-block w-1 h-4 bg-choir-red rounded-sm" aria-hidden="true" />
           Din strecklista
         </h2>
-        <span className="text-xs text-text-faint">
-          {from === to ? from : `${from} — ${to}`}
-        </span>
         <button
           type="button"
           onClick={() => setShowRange((v) => !v)}

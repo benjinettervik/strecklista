@@ -11,6 +11,7 @@ import (
 type Config struct {
 	Port          string
 	AdminPassword string
+	ViewPassword  string
 	JWTSecret     string
 	DBPath        string
 	Location      *time.Location
@@ -24,6 +25,7 @@ func LoadConfig() *Config {
 	cfg := &Config{
 		Port:          getEnv("PORT", "8080"),
 		AdminPassword: os.Getenv("ADMIN_PASSWORD"),
+		ViewPassword:  os.Getenv("VIEW_PASSWORD"),
 		JWTSecret:     os.Getenv("JWT_SECRET"),
 		DBPath:        getEnv("DB_PATH", "./strecklista.db"),
 		FrontendDist:  os.Getenv("FRONTEND_DIST"),
@@ -39,6 +41,9 @@ func LoadConfig() *Config {
 
 	if cfg.AdminPassword == "" {
 		log.Fatal("ADMIN_PASSWORD is required in environment or .env file")
+	}
+	if cfg.ViewPassword == "" {
+		log.Fatal("VIEW_PASSWORD is required in environment or .env file")
 	}
 	if cfg.JWTSecret == "" {
 		log.Fatal("JWT_SECRET is required in environment or .env file")
