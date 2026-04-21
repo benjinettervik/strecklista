@@ -1,3 +1,5 @@
+appdata/*
+
 # Backend
 backend/.env
 backend/*.db
