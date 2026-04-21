@@ -1,0 +1,7 @@
+frontend/node_modules
+frontend/dist
+backend/strecklista
+backend/strecklista.exe
+backend/.env
+backend/strecklista.db
+.git

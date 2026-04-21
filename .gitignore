@@ -1,0 +1,19 @@
+# Backend
+backend/.env
+backend/*.db
+backend/*.db-journal
+backend/strecklista
+backend/strecklista.exe
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*.swo
